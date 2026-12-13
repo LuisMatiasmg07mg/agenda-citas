@@ -56,4 +56,15 @@ describe("API", () => {
     expect(ok.status).toBe(200);
     expect(ok.headers.get("set-cookie")).toMatch(/agenda_admin=.+HttpOnly/i);
   });
+
+  it("ignora espacios y saltos de línea alrededor de la contraseña configurada", async () => {
+    process.env.ADMIN_PASSWORD = "clave-segura-123\n";
+    try {
+      expect((await login(post("http://x/api/login", { password: "clave-segura-123" }))).status).toBe(200);
+      expect((await login(post("http://x/api/login", { password: " clave-segura-123 " }))).status).toBe(200);
+      expect((await login(post("http://x/api/login", { password: "otra" }))).status).toBe(401);
+    } finally {
+      delete process.env.ADMIN_PASSWORD;
+    }
+  });
 });

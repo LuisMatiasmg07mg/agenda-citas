@@ -1,7 +1,8 @@
 export const SESSION_COOKIE = "agenda_admin";
 export const DEMO_PASSWORD = "demo1234";
 
-export const adminPassword = () => process.env.ADMIN_PASSWORD || DEMO_PASSWORD;
+/** Se ignoran espacios y saltos de línea al inicio y al final: es fácil que se cuelen al pegar la variable en Vercel. */
+export const adminPassword = () => process.env.ADMIN_PASSWORD?.trim() || DEMO_PASSWORD;
 
 /** Token de sesión: HMAC-SHA256 de un texto fijo con la contraseña como clave. Funciona en Node y Edge. */
 export async function sessionToken(password = adminPassword()) {
