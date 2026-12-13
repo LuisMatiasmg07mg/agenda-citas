@@ -71,8 +71,10 @@ Cubren el cálculo de horarios (tramos, antelación, cruces, días cerrados), la
 ## Despliegue en Vercel
 
 1. Importa el repositorio en Vercel.
-2. Agrega una base Postgres (por ejemplo Neon desde el Marketplace) y define `DATABASE_URL` y `ADMIN_PASSWORD`.
-3. Ejecuta `npm run db:migrate` una vez con esa `DATABASE_URL`.
+2. En la pestaña **Storage** del proyecto crea una base Neon (Postgres) y conéctala: Vercel agrega `DATABASE_URL` solo.
+3. Define `ADMIN_PASSWORD` en **Settings → Environment Variables** y vuelve a desplegar.
+
+El esquema se aplica automáticamente en cada build (`scripts/migrate.mjs --if-configured`).
 
 Sin `DATABASE_URL` el despliegue funciona en modo demo.
 
